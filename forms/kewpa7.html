@@ -1,0 +1,27 @@
+<section class="mx-auto max-w-5xl space-y-6 p-4 md:p-8">
+    <button type="button" class="text-cyan-300" onclick="loadPage('digital-forms')">← Digital Forms</button>
+    <header class="space-y-2 rounded-3xl bg-slate-900 p-6">
+        <p class="font-bold text-cyan-300">KEW.PA-7</p>
+        <h1 class="text-2xl font-black md:text-4xl">Senarai Aset Alih</h1>
+    </header>
+    <form id="kewpa7Form" class="space-y-5">
+        <fieldset id="kewpa7Location" class="grid gap-4 rounded-2xl border border-slate-700 p-5 sm:grid-cols-2">
+            <legend class="px-2 font-bold">Maklumat Lokasi</legend>
+        </fieldset>
+        <fieldset class="space-y-3 rounded-2xl border border-slate-700 p-5">
+            <legend class="px-2 font-bold">Senarai Aset</legend>
+            <div id="kewpa7Assets" class="space-y-3"></div>
+            <button id="kewpa7Add" type="button" class="rounded-lg bg-slate-700 px-4 py-2">Tambah Aset</button>
+        </fieldset>
+        <div class="grid gap-4 md:grid-cols-2">
+            <fieldset id="kewpa7Prepared" class="grid gap-4 rounded-2xl border border-slate-700 p-5">
+                <legend class="px-2 font-bold">Disediakan oleh</legend>
+            </fieldset>
+            <fieldset id="kewpa7Approved" class="grid gap-4 rounded-2xl border border-slate-700 p-5">
+                <legend class="px-2 font-bold">Disahkan oleh</legend>
+            </fieldset>
+        </div>
+        <button type="submit" class="rounded-xl bg-cyan-700 px-5 py-3 font-bold text-white disabled:opacity-50">Simpan Borang</button>
+        <p role="status" class="text-slate-200"></p>
+    </form>
+</section>

@@ -1,9 +1,61 @@
+<style>
+@media screen {
+    #content .ptis-center-theme {
+        --center-ink: #15253d;
+        --center-muted: #50617a;
+        --center-line: #dce6f1;
+        --center-blue: #174fc3;
+        color: var(--center-ink);
+    }
+    #content .ptis-center-theme > section:first-of-type {
+        background: linear-gradient(112deg, #102449, #1a589c);
+        border-color: #183d6b;
+        color: #fff;
+    }
+    #content .ptis-center-theme > section:first-of-type :is(h1, [class~="text-white"]) { color: #fff; }
+    #content .ptis-center-theme > section:first-of-type :is(p, [class~="text-blue-100"], [class~="text-cyan-100"], [class~="text-cyan-300"], [class~="text-slate-400"]) { color: #d8eaff; }
+    #content .ptis-center-theme > section:first-of-type :is([class~="bg-white/5"], [class~="bg-white/10"], [class~="bg-cyan-500/10"], [class~="bg-black/10"], [class~="bg-slate-800/60"]) {
+        background-color: #ffffff17;
+        border-color: #ffffff49;
+    }
+    #content .ptis-center-theme > section:first-of-type [class~="bg-emerald-300/10"] {
+        background-color: #dff5ec;
+        border-color: #bce7d7;
+        color: #09604b;
+    }
+
+    #content .ptis-center-theme :is(.center-module, #downloadList > .group, .center-info) {
+        background: #fff;
+        border-color: var(--center-line);
+        color: var(--center-ink);
+    }
+    #content .ptis-center-theme :is(.center-module, #downloadList > .group):hover {
+        background: #f7faff;
+        border-color: #91b4f2;
+    }
+    #content .ptis-center-theme :is(.center-module, #downloadList, .center-info) :is(h2, h3, .text-white) { color: var(--center-ink); }
+    #content .ptis-center-theme :is(.center-module, #downloadList, .center-info) :is(p, .text-slate-400, .text-slate-500) { color: var(--center-muted); }
+    #content .ptis-center-theme .center-action { color: var(--center-blue); }
+    #content .ptis-center-theme .center-info [class~="bg-cyan-500/10"],
+    #content .ptis-center-theme #downloadList span[class~="bg-cyan-500/10"] {
+        background-color: #eaf2ff;
+        border-color: #d8e5fc;
+        color: var(--center-blue);
+    }
+    #content .ptis-center-theme #downloadList button {
+        background: #174fc3;
+        color: #fff;
+    }
+    #content .ptis-center-theme #downloadList button:hover { background: #123e99; }
+}
+</style>
+
 <!-- ==========================================
      PTIS DIGITAL FORM
      KNOWLEDGE CENTER CATALOG
 ========================================== -->
 
-<div class="p-4 sm:p-6 lg:p-8 xl:p-10 space-y-8">
+<div class="ptis-center-theme p-4 sm:p-6 lg:p-8 xl:p-10 space-y-8">
 
 
     <!-- ======================================
@@ -283,7 +335,7 @@
     ======================================= -->
 
     <section
-    class="
+    class="center-info 
     rounded-[28px]
     border
     border-slate-800
@@ -372,7 +424,7 @@ xl:grid-cols-3">
 type="button"
 onclick="loadKnowledge('am2-1-pendahuluan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -508,7 +560,7 @@ flex
 items-center
 justify-between
 text-blue-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -538,7 +590,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-2-penerimaan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -674,7 +726,7 @@ flex
 items-center
 justify-between
 text-emerald-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -705,7 +757,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-3-pendaftaran')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -841,7 +893,7 @@ flex
 items-center
 justify-between
 text-cyan-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -871,7 +923,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-4-penggunaan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -1008,7 +1060,7 @@ flex
 items-center
 justify-between
 text-violet-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -1039,7 +1091,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-5-penyelenggaraan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -1176,7 +1228,7 @@ flex
 items-center
 justify-between
 text-orange-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -1206,7 +1258,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-6-pindahan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -1343,7 +1395,7 @@ flex
 items-center
 justify-between
 text-sky-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -1374,7 +1426,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-7-pelupusan')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -1511,7 +1563,7 @@ flex
 items-center
 justify-between
 text-emerald-300
-font-bold">
+font-bold center-action">
 
 <span>
 
@@ -1541,7 +1593,7 @@ group-hover:translate-x-1">
 type="button"
 onclick="loadKnowledge('am2-8-hapuskira')"
 class="
-group
+center-module group
 relative
 overflow-hidden
 rounded-3xl
@@ -1678,7 +1730,7 @@ flex
 items-center
 justify-between
 text-red-300
-font-bold">
+font-bold center-action">
 
 <span>
 

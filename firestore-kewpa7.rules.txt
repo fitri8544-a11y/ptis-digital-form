@@ -1,0 +1,22 @@
+/* Add inside match /databases/{database}/documents in the active rules.
+   For admin access, extend read, update and delete using the existing
+   verified administrator predicate used by the live KEW.PA-3 rules. */
+match /kewpa7/{recordId} {
+  function signedIn() {
+    return request.auth != null;
+  }
+
+  function ownsRecord() {
+    return signedIn() && resource.data.createdByUid == request.auth.uid;
+  }
+
+  allow create: if signedIn()
+    && request.resource.data.createdByUid == request.auth.uid
+    && request.resource.data.jenisBorang == 'KEW.PA-7';
+  allow read, delete: if ownsRecord();
+  allow update: if ownsRecord()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+      'maklumat', 'aset', 'penyedia', 'pengesah', 'updatedAt'
+    ]);
+}
+

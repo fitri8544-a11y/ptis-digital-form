@@ -1,13 +1,13 @@
 /* Shared screen-only preview shell. Official A4 sheets and print rules stay intact. */
 @media screen {
- body:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet) {
+ body:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet, #kewpa4Sheet, #kewpa7Pages) {
    background:#f4f7fb;
  }
- body:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet)
+ body:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet, #kewpa4Sheet, #kewpa7Pages)
  :is(#topbar, #sidebar, #sidebarOverlay, #footer, #ptisAssistantButton, #ptisAssistantPanel) {
    display:none!important;
  }
- #content:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet) {
+ #content:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet, #kewpa4Sheet, #kewpa7Pages) {
    padding:24px;
    background:#f4f7fb;
    overflow-x:auto;
@@ -67,14 +67,14 @@
  }
  #content :is(.print-back-btn, .kewpa3-toolbar-btn):hover { background:#e2e8f0; transform:none; opacity:1; }
  #content :is(.print-now-btn, .kewpa3-print-btn):hover { background:#1d4ed8; transform:none; opacity:1; }
- #content :is(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet) {
+ #content :is(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet, #kewpa4Sheet, #kewpa7Pages .kewpa7-paper) {
    margin:0 auto 24px;
    border-radius:0;
    box-shadow:0 8px 28px #172b4d1a;
  }
 }
 @media screen and (max-width:850px) {
- #content:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet) { padding:16px; }
+ #content:has(#kewpa3PrintSheet, #kewpa9PrintSheet, #kewpa19PrintSheet, #kewpa4Sheet, #kewpa7Pages) { padding:16px; }
  #content :is(.print-toolbar, .kewpa3-print-toolbar, .kewpa19-print-toolbar) {
    position:sticky;
    left:0;

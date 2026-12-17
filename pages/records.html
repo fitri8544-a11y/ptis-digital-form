@@ -1,8 +1,73 @@
+<style>
+@media screen {
+    #content .ptis-records {
+        --records-ink: #15253d;
+        --records-muted: #50617a;
+        --records-line: #dce6f1;
+        --records-blue: #174fc3;
+        color: var(--records-ink);
+    }
+
+    #content .ptis-records > section:first-of-type {
+        background: linear-gradient(112deg, #102449, #1a589c);
+        border-color: #183d6b;
+    }
+    #content .ptis-records > section:first-of-type h1 { color: #fff; }
+    #content .ptis-records > section:first-of-type p { color: #d8eaff; }
+    #content .ptis-records > section:first-of-type [class~="tracking-[0.18em]"] {
+        color: #e6f3ff;
+        border-color: #ffffff60;
+        background-color: #ffffff16;
+    }
+
+    #content .ptis-records > section:last-of-type,
+    #content .ptis-records .record-filter-card,
+    #content .ptis-records .record-filter-tab,
+    #content .ptis-records #recordSearchInput,
+    #content .ptis-records #recordRefreshBtn {
+        background: #fff;
+        border-color: var(--records-line);
+        color: var(--records-ink);
+    }
+    #content .ptis-records .record-filter-card.ring-2 {
+        background: #eaf2ff;
+        border-color: #a9c5f2;
+        --tw-ring-color: #7ba7ef;
+    }
+    #content .ptis-records .record-filter-card:hover,
+    #content .ptis-records .record-filter-tab:hover,
+    #content .ptis-records #recordRefreshBtn:hover {
+        background: #f4f8ff;
+        border-color: #91b4f2;
+        color: var(--records-blue);
+    }
+    #content .ptis-records .record-filter-tab[class~="bg-cyan-500/15"] {
+        background: var(--records-blue);
+        border-color: var(--records-blue);
+        color: #fff;
+    }
+    #content .ptis-records .record-filter-card > div > div:first-child,
+    #content .ptis-records #recordActiveFilterLabel {
+        background: #eaf2ff;
+        border-color: #d8e5fc;
+        color: var(--records-blue);
+    }
+    #content .ptis-records #recordSearchInput::placeholder { color: var(--records-muted); }
+    #content .ptis-records #recordSearchInput:focus {
+        border-color: #4581ed;
+        --tw-ring-color: #4581ed26;
+    }
+    #content .ptis-records :is(thead, [class~="bg-slate-950/30"]:has(#recordResultCount)) {
+        background-color: #f7faff;
+    }
+}
+</style>
+
 <!-- ==========================================
      REKOD SAYA
 ========================================== -->
 
-<div class="p-4 sm:p-6 lg:p-10 space-y-8">
+<div class="ptis-records p-4 sm:p-6 lg:p-10 space-y-8">
 
     <!-- ======================================
          HERO HEADER
@@ -669,6 +734,50 @@
                 hover:text-white">
 
                     KEW.PA-3
+
+                </button>
+
+                <button
+                type="button"
+                data-record-filter="kewpa7"
+                class="
+                record-filter-tab
+                shrink-0
+                rounded-xl
+                border
+                border-slate-700
+                bg-slate-800/70
+                px-4
+                py-2.5
+                text-xs
+                font-bold
+                text-slate-400
+                transition
+                hover:text-white">
+
+                    KEW.PA-7
+
+                </button>
+
+                <button
+                type="button"
+                data-record-filter="kewpa4"
+                class="
+                record-filter-tab
+                shrink-0
+                rounded-xl
+                border
+                border-slate-700
+                bg-slate-800/70
+                px-4
+                py-2.5
+                text-xs
+                font-bold
+                text-slate-400
+                transition
+                hover:text-white">
+
+                    KEW.PA-4
 
                 </button>
 

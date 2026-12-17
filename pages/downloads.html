@@ -1,5 +1,57 @@
+<style>
+@media screen {
+    #content .ptis-center-theme {
+        --center-ink: #15253d;
+        --center-muted: #50617a;
+        --center-line: #dce6f1;
+        --center-blue: #174fc3;
+        color: var(--center-ink);
+    }
+    #content .ptis-center-theme > section:first-of-type {
+        background: linear-gradient(112deg, #102449, #1a589c);
+        border-color: #183d6b;
+        color: #fff;
+    }
+    #content .ptis-center-theme > section:first-of-type :is(h1, [class~="text-white"]) { color: #fff; }
+    #content .ptis-center-theme > section:first-of-type :is(p, [class~="text-blue-100"], [class~="text-cyan-100"], [class~="text-cyan-300"], [class~="text-slate-400"]) { color: #d8eaff; }
+    #content .ptis-center-theme > section:first-of-type :is([class~="bg-white/5"], [class~="bg-white/10"], [class~="bg-cyan-500/10"], [class~="bg-black/10"], [class~="bg-slate-800/60"]) {
+        background-color: #ffffff17;
+        border-color: #ffffff49;
+    }
+    #content .ptis-center-theme > section:first-of-type [class~="bg-emerald-300/10"] {
+        background-color: #dff5ec;
+        border-color: #bce7d7;
+        color: #09604b;
+    }
+
+    #content .ptis-center-theme :is(.center-module, #downloadList > .group, .center-info) {
+        background: #fff;
+        border-color: var(--center-line);
+        color: var(--center-ink);
+    }
+    #content .ptis-center-theme :is(.center-module, #downloadList > .group):hover {
+        background: #f7faff;
+        border-color: #91b4f2;
+    }
+    #content .ptis-center-theme :is(.center-module, #downloadList, .center-info) :is(h2, h3, .text-white) { color: var(--center-ink); }
+    #content .ptis-center-theme :is(.center-module, #downloadList, .center-info) :is(p, .text-slate-400, .text-slate-500) { color: var(--center-muted); }
+    #content .ptis-center-theme .center-action { color: var(--center-blue); }
+    #content .ptis-center-theme .center-info [class~="bg-cyan-500/10"],
+    #content .ptis-center-theme #downloadList span[class~="bg-cyan-500/10"] {
+        background-color: #eaf2ff;
+        border-color: #d8e5fc;
+        color: var(--center-blue);
+    }
+    #content .ptis-center-theme #downloadList button {
+        background: #174fc3;
+        color: #fff;
+    }
+    #content .ptis-center-theme #downloadList button:hover { background: #123e99; }
+}
+</style>
+
 <div
-class="
+class="ptis-center-theme 
 max-w-7xl
 mx-auto
 mt-8

@@ -304,6 +304,20 @@ async function loadForm(form, options = {}){
 
         content.innerHTML = html;
 
+        if(form === "kewpa4"){
+            initKewpa4Form(options.record, options.recordId);
+        }
+        if(form === "kewpa4-print"){
+            renderKewpa4Print(options.record);
+        }
+
+        if(form === "kewpa7"){
+            initKewpa7Form(options.record, options.recordId);
+        }
+        if(form === "kewpa7-print"){
+            renderKewpa7Print(options.record);
+        }
+
         // ================= KEW.PA-9 =================
 
         if(form === "kewpa9"){

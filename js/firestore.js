@@ -235,6 +235,52 @@ async function loadMyRecords(){
 
 
         const records = [];
+        // Keep legacy records available while access to the new collection is configured.
+        const kewpa7Snapshot = await db.collection("kewpa7")
+            .where("createdByUid", "==", uid).get().catch(error => {
+                console.error("Senarai KEW.PA-7 gagal dimuatkan:", error);
+                return null;
+            });
+        kewpa7Snapshot?.forEach(doc => {
+            const data = doc.data();
+            const fields = data.maklumat || {};
+            records.push({
+                id: doc.id,
+                displayId: fields.lokasi || doc.id,
+                collection: "kewpa7",
+                filterType: "kewpa7",
+                formType: "KEW.PA-7",
+                formDescription: "Senarai Aset Alih",
+                status: data.status || "",
+                createdAt: data.createdAt || null,
+                searchText: ["KEW.PA-7", doc.id, ...Object.values(fields), ...(data.aset || []).flatMap(asset => [asset.siri, asset.keterangan])].join(" ").toLowerCase(),
+                data
+            });
+        });
+
+        // Keep legacy records available while access to the new collection is configured.
+        const kewpa4Snapshot = await db.collection("kewpa4")
+            .where("createdByUid", "==", uid).get().catch(error => {
+                console.error("Senarai KEW.PA-4 gagal dimuatkan:", error);
+                return null;
+            });
+        kewpa4Snapshot?.forEach(doc => {
+            const data = doc.data();
+            const fields = data.maklumat || {};
+            records.push({
+                id: doc.id,
+                displayId: fields.noSiriPendaftaran || doc.id,
+                collection: "kewpa4",
+                filterType: "kewpa4",
+                formType: "KEW.PA-4",
+                formDescription: "Daftar Aset Alih Bernilai Rendah",
+                status: data.status || "",
+                createdAt: data.createdAt || null,
+                searchText: ["KEW.PA-4", doc.id, ...Object.values(fields)].join(" ").toLowerCase(),
+                data
+            });
+        });
+
 
 
         /* ================= KEW.PA-9 ================= */
@@ -1813,6 +1859,14 @@ function updateActiveRecordLabels(){
             "Paparan semua borang yang pernah dihantar."
         },
 
+        kewpa4:{
+            title: "Rekod KEW.PA-4",
+            description: "Senarai Daftar Aset Alih Bernilai Rendah."
+        },
+        kewpa7:{
+            title: "Rekod KEW.PA-7",
+            description: "Senarai Senarai Aset Alih."
+        },
         kewpa3:{
             title:
             "Rekod KEW.PA-3",
@@ -2356,6 +2410,16 @@ async function viewMyRecord(
     collectionName,
     recordId
 ){
+    if(collectionName === "kewpa7"){
+        await openKewpa7Record(recordId);
+        return;
+    }
+
+    if(collectionName === "kewpa4"){
+        await openKewpa4Record(recordId);
+        return;
+    }
+
 
     // ================= KEW.PA-9 =================
 
@@ -2409,6 +2473,16 @@ async function editMyRecord(
     collectionName,
     recordId
 ){
+    if(collectionName === "kewpa7"){
+        await openKewpa7Record(recordId, true);
+        return;
+    }
+
+    if(collectionName === "kewpa4"){
+        await openKewpa4Record(recordId, true);
+        return;
+    }
+
 
     // ================= KEW.PA-9 =================
 
@@ -2460,6 +2534,16 @@ async function printMyRecord(
     collectionName,
     recordId
 ){
+    if(collectionName === "kewpa7"){
+        await openKewpa7Record(recordId);
+        return;
+    }
+
+    if(collectionName === "kewpa4"){
+        await openKewpa4Record(recordId);
+        return;
+    }
+
 
     // ================= KEW.PA-9 =================
 
@@ -2504,6 +2588,16 @@ async function deleteMyRecord(
     collectionName,
     recordId
 ){
+    if(collectionName === "kewpa7"){
+        await deleteRecord("kewpa7", recordId);
+        return;
+    }
+
+    if(collectionName === "kewpa4"){
+        await deleteRecord("kewpa4", recordId);
+        return;
+    }
+
 
     // ================= KEW.PA-9 =================
 

@@ -252,3 +252,49 @@ function printNow() {
     window.print();
 
 }
+
+/* Print rendered asset forms in their own document so portal print styles cannot hide them. */
+function printAssetSheet(sheetId, styleId, title) {
+    const sheet = document.getElementById(sheetId);
+    const styles = document.getElementById(styleId);
+    if (!sheet?.childElementCount || !styles) {
+        alert("Paparan borang belum tersedia. Buka semula rekod dan cuba lagi.");
+        return;
+    }
+    if (document.getElementById("assetPrintFrame")) return;
+
+    const frame = document.createElement("iframe");
+    frame.id = "assetPrintFrame";
+    frame.title = title;
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    frame.style.cssText = "position:fixed;left:0;bottom:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none";
+    frame.addEventListener("load", () => {
+        const printWindow = frame.contentWindow;
+        const renderedSheet = frame.contentDocument?.getElementById(sheetId);
+        if (!printWindow || !renderedSheet?.childElementCount) {
+            frame.remove();
+            alert("Paparan cetak gagal dimuatkan. Sila cuba lagi.");
+            return;
+        }
+
+        printWindow.addEventListener("afterprint", () => {
+            setTimeout(() => frame.remove(), 0);
+        }, {once: true});
+        try {
+            printWindow.focus();
+            printWindow.print();
+        } catch (error) {
+            frame.remove();
+            console.error("Cetak borang aset", error);
+            alert("Dialog cetak gagal dibuka. Sila cuba lagi.");
+        }
+    }, {once: true});
+
+    // Sheet markup contains rendered text from the preview, which the DOM serializes safely.
+    frame.srcdoc = '<!doctype html><html lang="ms"><head><meta charset="utf-8">' +
+        '<title>' + title + '</title><style>body{margin:0}h1,p{margin:0}ol{margin:0}' +
+        styles.textContent + '</style></head><body>' + sheet.outerHTML + '</body></html>';
+    document.body.append(frame);
+}
+

@@ -50,7 +50,9 @@ usersSnapshot.forEach(doc=>{
             {
                 name:"kewpa19",
                 label:"KEW.PA-19"
-            }
+            },
+            {name:"kewpa4", label:"KEW.PA-4"},
+            {name:"kewpa7", label:"KEW.PA-7"}
 
         ];
 
@@ -59,7 +61,12 @@ usersSnapshot.forEach(doc=>{
             const snapshot =
             await db
             .collection(item.name)
-            .get();
+            .get().catch(error => {
+                if(!["kewpa4", "kewpa7"].includes(item.name)) throw error;
+                console.error("Senarai pentadbir " + item.label + " gagal dimuatkan:", error);
+                return null;
+            });
+            if(!snapshot) continue;
 
             snapshot.forEach(doc=>{
 
@@ -219,6 +226,14 @@ async function adminViewRecord(
     recordId
 
 ){
+    if(collection === "kewpa7"){
+        await openKewpa7Record(recordId);
+        return;
+    }
+    if(collection === "kewpa4"){
+        await openKewpa4Record(recordId);
+        return;
+    }
 
     try{
 
@@ -312,7 +327,7 @@ async function adminDeleteRecord(collectionName, recordId, button){
         alert("Hanya pentadbir boleh memadam rekod melalui menu ini.");
         return;
     }
-    const labels = {forms:"KEW.PA-9", kewpa3:"KEW.PA-3", kewpa19:"KEW.PA-19"};
+    const labels = {forms:"KEW.PA-9", kewpa3:"KEW.PA-3", kewpa19:"KEW.PA-19", kewpa4:"KEW.PA-4", kewpa7:"KEW.PA-7"};
     if(!Object.hasOwn(labels, collectionName) || !recordId){
         alert("Rekod yang dipilih tidak sah.");
         return;

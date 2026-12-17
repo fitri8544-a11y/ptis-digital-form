@@ -1,4 +1,5 @@
 async function loadDashboard(){
+    updateDashboardConnection();
 
     try{
 
@@ -56,3 +57,12 @@ async function loadDashboard(){
     }
 
 }
+function updateDashboardConnection(){
+    const indicator = document.getElementById("dashboardConnection");
+    if (!indicator) return;
+    indicator.dataset.online = String(navigator.onLine);
+    indicator.textContent = navigator.onLine ? "Dalam talian" : "Luar talian";
+}
+
+window.addEventListener("online", updateDashboardConnection);
+window.addEventListener("offline", updateDashboardConnection);
