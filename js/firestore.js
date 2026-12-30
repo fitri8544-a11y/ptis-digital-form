@@ -2424,18 +2424,8 @@ async function viewMyRecord(
     // ================= KEW.PA-9 =================
 
     if(collectionName === "forms"){
-
-        if(
-            typeof viewRecord ===
-            "function"
-        ){
-
-            viewRecord(recordId);
-
-        }
-
+        await viewRecord(recordId);
         return;
-
     }
 
 
@@ -2735,60 +2725,7 @@ async function viewKewpa3Record(
 ========================================== */
 
 async function viewRecord(id){
-
-    try{
-
-        const doc =
-        await db
-        .collection("forms")
-        .doc(id)
-        .get();
-
-        if(!doc.exists){
-
-            alert("Rekod tidak dijumpai.");
-
-            return;
-
-        }
-
-        const data =
-        doc.data();
-
-        window.currentRecord = data;
-
-        // Simpan Document ID
-        window.currentRecordId =
-        doc.id;
-
-        // Isi terus ke formState
-
-        formState.pemohon =
-        data.pemohon || {};
-
-        formState.permohonan =
-        data.permohonan || {};
-
-        formState.aset =
-        data.aset || [];
-
-        formState.pegawai =
-        data.pegawai || {};
-
-        // Buka borang
-
-        await loadForm("kewpa9");
-
-    }
-
-    catch(error){
-
-        console.error(error);
-
-        alert(error.message);
-
-    }
-
+    await printRecord(id);
 }
 
 /* ==========================================

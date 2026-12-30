@@ -1303,3 +1303,18 @@ body {
 .field-kewpa19-laporan-3 {
     transform:translateY(-3px);
 }
+
+/* KEW.PA-9 overlays share fixed rows with the official A4 background.
+   Two 8.5pt lines and the top inset fit inside each 7mm box. */
+#kewpa9PrintSheet :is(.field-nama, .field-jawatan, .field-bahagian, .field-tujuan, .field-tempat, .field-pengeluar) {
+    box-sizing: border-box;
+    padding-top: .35mm;
+    font-size: 8.5pt;
+    line-height: 1.06;
+}
+#kewpa9PrintSheet :is(.field-nama, .field-jawatan, .field-bahagian) {
+    width: 45mm;
+}
+#kewpa9PrintSheet :is(.field-tujuan, .field-tempat, .field-pengeluar) {
+    width: 59mm;
+}
